@@ -1,18 +1,8 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <locale.h>
+
 #define MAX 1000
-int countLocalMaxima(const int* a, int n) {
-    int count = 0;
-    for (int i = 1; i < n - 1; i++) {
-        if (a[i] > a[i - 1] && a[i] > a[i + 1]) {
-            count++;
-        }
-    }
-    return count;
-}
-int main() {
-    setlocale(LC_ALL, "RUS");
+int countLocalMaxima(const int* a, int n);
+int main(void) {
     int n;
     int a[MAX];
     printf("Введите n: ");
@@ -27,4 +17,13 @@ int main() {
     int result = countLocalMaxima(a, n);
     printf("Количество локальных максимумов: %d\n", result);
     return 0;
+}
+int countLocalMaxima(const int* a, int n) {
+    int count = 0;
+    for (int i = 1; i < n - 1; i++) {
+        if (a[i] > a[i - 1] && a[i] > a[i + 1]) {
+            count++;
+        }
+    }
+    return count;
 }

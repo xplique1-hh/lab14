@@ -10,15 +10,15 @@
 
 ### Алгоритм
 1. **Начало**
-2. Установить русскую локаль (опционально, для корректного вывода).
-3. Объявить константу `MAX = 1000`.
+2. Подключить `<stdio.h>` и объявить константу `MAX = 1000`.
+3. Объявить прототип функции `int countLocalMaxima(const int *a, int n)`.
 4. В функции `main`:
    - Запросить у пользователя количество элементов массива `n`.
    - Проверить корректность ввода `n` (от 1 до `MAX`). Если ошибка — вывести сообщение и завершить программу.
    - Запросить элементы массива `a[i]` в цикле.
    - Вызвать функцию `countLocalMaxima(a, n)` и сохранить результат.
    - Вывести количество найденных локальных максимумов.
-5. В функции `countLocalMaxima`:
+5. После `main` описать функцию `countLocalMaxima`:
    - Инициализировать счетчик `count = 0`.
    - Организовать цикл от `i = 1` до `n - 2` (исключая крайние элементы).
    - Проверить условие: `a[i] > a[i - 1]` **И** `a[i] > a[i + 1]`.
@@ -38,6 +38,32 @@
 
 #define MAX 1000
 
+/* Объявление функции */
+int countLocalMaxima(const int* a, int n);
+
+int main(void) {
+    int n;
+    int a[MAX];
+
+    printf("Введите n: ");
+    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
+        printf("Некорректное n (должно быть от 1 до %d)\n", MAX);
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("a[%d] = ", i);
+        scanf("%d", &a[i]);
+    }
+
+    /* Вызов функции */
+    int result = countLocalMaxima(a, n);
+    printf("Количество локальных максимумов: %d\n", result);
+
+    return 0;
+}
+
+/* Определение функции */
 int countLocalMaxima(const int* a, int n) {
     int count = 0;
     for (int i = 1; i < n - 1; i++) {
@@ -46,27 +72,6 @@ int countLocalMaxima(const int* a, int n) {
         }
     }
     return count;
-}
-
-int main(void) {
-    int n;
-    int a[MAX];
-    
-    printf("Введите n: ");
-    if (scanf("%d", &n) != 1 || n <= 0 || n > MAX) {
-        printf("Некорректное n (должно быть от 1 до %d)\n", MAX);
-        return 1;
-    }
-    
-    for (int i = 0; i < n; i++) {
-        printf("a[%d] = ", i);
-        scanf("%d", &a[i]);
-    }
-    
-    int result = countLocalMaxima(a, n);
-    printf("Количество локальных максимумов: %d\n", result);
-    
-    return 0;
 }
 ```
 
